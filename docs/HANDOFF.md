@@ -38,6 +38,8 @@ every finished task. Public repo: no secrets, private emails or private links.
 
 **Waiting on Saad (manual):** purge old commits (he deletes the repo, says "deleted" → recreate, push, make public, `gh api -X POST repos/smsaad-181/portfolio/pages -f build_type=workflow`) · Web3Forms key → secret `WEB3FORMS_KEY` · publish/review 3 blog drafts · `docs/FACT-CHECK.md` answers · LinkedIn preview check.
 
+**Acqua Node V1.3 (added 18 Dec):** add a GitHub link only if Saad makes `acqua_node_V1.3` public · after he re-exports the V1.3 BOM with SRD-05VDC-SL-C, regenerate `scripts/pcb3d/pcbfacts/acqua-node-v1-3-bom.md` (drop its Note line) and rerun `node scripts/pcb3d/convert-boards.mjs <portfolio-dir> acqua-node/v1-3` · when a V1.4 board exists, add it the same way (manifest board entry with a new `key`, `versions`, `models`, `gallery` in `acqua-node.mdx`).
+
 **Optional for Claude:** Phase 7 qa-reviewer on the live site (`docs/PLAN-v2.md`); Home Lighthouse ≥ 95; BoardViewer keyboard pan.
 
 ## 4. Know before you start

@@ -28,5 +28,31 @@
       "material": "ledGreen",
       "note": "colour from the silkscreen label GREEN (same rule as Acqua Node, Saad 21 Nov 2026); the BOM lists LED_TH-R_5mm"
     }
+  },
+  "models/acqua-node/v1-3.glb": {
+    "LED1": {
+      "material": "ledRed",
+      "note": "power LED, red, from the V1.3 silkscreen and documentation; the BOM lists LED_TH-R_5mm"
+    },
+    "LED2": {
+      "material": "ledBlue",
+      "note": "relay 2 LED, blue, from the V1.3 silkscreen and documentation; the BOM lists LED_TH-R_5mm"
+    },
+    "LED3": {
+      "material": "ledBlue",
+      "note": "status LED, blue, from the V1.3 silkscreen and documentation; the BOM lists LED_TH-R_5mm"
+    },
+    "LED4": {
+      "material": "ledRed",
+      "note": "status LED, red, from the V1.3 silkscreen and documentation; the BOM lists LED_TH-R_5mm"
+    },
+    "LED5": {
+      "material": "ledBlue",
+      "note": "relay 1 LED, blue, from the V1.3 silkscreen and documentation; the BOM lists LED_TH-R_5mm"
+    },
+    "LED6": {
+      "material": "ledGreen",
+      "note": "status LED, green, from the V1.3 silkscreen and documentation; the BOM lists LED_TH-R_5mm"
+    }
   }
 }

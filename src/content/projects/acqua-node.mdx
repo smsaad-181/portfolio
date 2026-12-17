@@ -1,34 +1,67 @@
 ---
-title: "Acqua Node V1.2 Water Monitoring IoT Node"
-summary: "Mains-powered ESP32-S3 SuperMini carrier board for tank water monitoring: HLK-PM01 AC-DC supply, optocoupler-isolated relay output, ultrasonic sensor header and status LEDs."
+title: "Acqua Node Water Monitoring IoT Node"
+summary: "Mains-powered ESP32 boards for tank water monitoring and pump control: an onboard Hi-Link AC-DC supply, optocoupler-isolated relay outputs and an ultrasonic level sensor, in two versions."
 coverImage:
-  src: "/images/projects/acqua-node/render3d.webp"
-  alt: "3D render of the Acqua Node V1.2 Water Monitoring IoT Node PCB"
+  src: "/images/projects/acqua-node/v1-3-render3d.webp"
+  alt: "3D render of the Acqua Node V1.3 water pump controller PCB"
 gallery:
   - src: "/images/projects/acqua-node/render3d.webp"
     alt: "3D render of the Acqua Node V1.2 board with ESP32-S3 SuperMini, HLK-PM01 module, relay and screw terminals"
     kind: "render"
-    caption: "3D render generated from the board STEP model"
+    caption: "V1.2 · ESP32-S3, 1 relay"
+  - src: "/images/projects/acqua-node/v1-3-render3d.webp"
+    alt: "3D render of the Acqua Node V1.3 board with ESP32-C3 Super Mini, HLK-10M05T module, two relays, push button and screw terminals"
+    kind: "render"
+    caption: "V1.3 · ESP32-C3, 2 relays"
 models:
   - label: "Acqua Node V1.2"
     src: "/models/acqua-node/board.glb"
     poster: "/images/projects/acqua-node/render3d.webp"
+  - label: "Acqua Node V1.3"
+    src: "/models/acqua-node/v1-3.glb"
+    poster: "/images/projects/acqua-node/v1-3-render3d.webp"
+versions:
+  - label: "Acqua Node V1.2"
+    summary: "The first board: an ESP32-S3 SuperMini carrier with one isolated relay output."
+    highlights:
+      - "ESP32-S3 SuperMini plugged into headers"
+      - "HLK-PM01 AC-DC module, 100–240 V AC to 5 V DC"
+      - "1 SPDT relay driven through a PC817C optocoupler and a 2N2222A"
+      - "4-pin HC-SR04 ultrasonic header"
+      - "RGB LED, discrete status LEDs and a DPDT signal input"
+    image:
+      src: "/images/projects/acqua-node/render3d.webp"
+      alt: "3D render of the Acqua Node V1.2 board"
+    model: "Acqua Node V1.2"
+  - label: "Acqua Node V1.3"
+    summary: "The latest revision: a smaller water pump controller with automatic and manual pump control."
+    highlights:
+      - "ESP32-C3 Super Mini (Wi-Fi and Bluetooth LE)"
+      - "HLK-10M05T AC-DC module (5 V, 2 A) with a 10D471K MOV on the mains input"
+      - "2 relays, Auto and Manual, each driven through a PC817C and a 2N2222A"
+      - "Waterproof JSN-SR04T ultrasonic sensor, push button and 3 status LEDs"
+      - "ESP-IDF firmware with Auto, Manual and Test modes"
+      - "Board 62.1 × 78.6 mm, all through-hole parts"
+    image:
+      src: "/images/projects/acqua-node/v1-3-render3d.webp"
+      alt: "3D render of the Acqua Node V1.3 board"
+    model: "Acqua Node V1.3"
 specs:
   - label: "MCU"
-    value: "ESP32-S3 SuperMini (Wi-Fi, Bluetooth 5, USB-C)"
+    value: "ESP32-S3 SuperMini (V1.2) · ESP32-C3 Super Mini (V1.3)"
   - label: "Power"
-    value: "HLK-PM01 isolated AC-DC module, 100–240 V AC to 5 V DC"
-  - label: "Output"
-    value: "SPDT relay driven through PC817C optocoupler and 2N2222A"
-  - label: "Interfaces"
-    value: "4-pin HC-SR04 ultrasonic header, DPDT signal input, RGB and status LEDs"
+    value: "220 V AC in; HLK-PM01 (V1.2) or HLK-10M05T (V1.3) AC-DC module to 5 V"
+  - label: "Outputs"
+    value: "1 relay (V1.2) · 2 relays, Auto and Manual (V1.3), each through a PC817C optocoupler and 2N2222A"
+  - label: "Level sensor"
+    value: "HC-SR04 header (V1.2) · waterproof JSN-SR04T (V1.3)"
   - label: "PCB"
-    value: "2 layers, parts on top side, 4 × M3 holes"
+    value: "2 layers, through-hole parts on the top side, 4 × M3 holes"
   - label: "EDA"
     value: "EasyEDA Pro"
-tags: ["esp32-s3", "iot", "pcb design", "water monitoring", "relay", "easyeda"]
+tags: ["esp32-s3", "esp32-c3", "iot", "pcb design", "water monitoring", "relay", "firmware", "easyeda"]
 status: "prototype"
-role: "Schematic & PCB layout"
+role: "Schematic, PCB layout & firmware"
 links: {}
 featured: false
 order: 4
@@ -37,17 +70,18 @@ draft: false
 
 ## Overview
 
-Acqua Node V1.2 is a compact, mains-powered control board for water monitoring. It measures tank water level with an HC-SR04 ultrasonic sensor, switches a pump or valve through an isolated relay, and shows system status on RGB and discrete LEDs.
+Acqua Node is a compact, mains-powered control board for a water tank. It measures the water level with an ultrasonic sensor, switches a pump through an isolated relay, and shows the system status on LEDs. It runs directly from 220 V AC through an onboard Hi-Link module, so no external 5 V adapter is needed.
 
-The board runs directly from 220 V AC through a Hi-Link HLK-PM01 module, so no external 5 V adapter is needed. It is a carrier PCB: the ESP32-S3 SuperMini plugs into headers, and the carrier handles power distribution, the relay drive chain and LED current limiting.
+The design exists in two versions; the Versions section above compares them. V1.2 is an ESP32-S3 SuperMini carrier with one relay output. V1.3 is a smaller, dedicated pump controller built around an ESP32-C3 Super Mini, with a waterproof JSN-SR04T sensor and two relays: one for automatic control and one for manual control through a wall switch.
 
 ## Features
 
-- ESP32-S3 SuperMini controller with Wi-Fi, Bluetooth 5 and USB-C programming
-- Direct mains operation through the HLK-PM01, 100–240 V AC in, 5 V DC out
-- Relay output with optical isolation: GPIO IO7 drives a PC817C, which drives a 2N2222A and the relay coil, with a 1N4007 flyback clamp
-- 4-pin HC-SR04-compatible ultrasonic header for water level, Trig on IO5 and Echo on IO6
-- RGB LED on IO9, IO12 and IO13 plus discrete status LEDs, all with 220 Ω current limiting
-- DPDT screw terminal with a dedicated signal input on IO3
-- Mains terminals grouped on one edge, away from the low-voltage logic and sensor header
-- 4 × M3 corner mounting holes
+- Direct mains operation through a Hi-Link AC-DC module (HLK-PM01 on V1.2, HLK-10M05T 5 V 2 A on V1.3).
+- Relay outputs with optical isolation: the GPIO drives a PC817C, which drives a 2N2222A and the relay coil, with a 1N4007 flyback clamp.
+- Ultrasonic water-level sensing: HC-SR04 header on V1.2, waterproof JSN-SR04T on V1.3.
+- V1.3 firmware (ESP-IDF, C) with three modes: Auto starts the pump below 25 % and stops it at 90 %, Manual lets the wall switch run the pump, and Test drives each output from a browser test bench over USB.
+- V1.3 pump protection in firmware: a minimum off time between runs, a maximum run time, and a sensor fault after 5 missing echoes, each of which stops the pump.
+- V1.3 push button switches between Auto and Manual; a 3 s press clears a fault. Status LEDs show sensor OK, faults and pump state.
+- V1.3 adds a 10D471K MOV on the mains input.
+- Mains terminals grouped on one edge, away from the low-voltage logic and sensor header.
+- 4 × M3 corner mounting holes.

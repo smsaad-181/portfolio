@@ -4,7 +4,8 @@
     "folder": "Acqua Node V1.2",
     "github": "https://github.com/smsaad-181/Acqua_Node_v1.2",
     "docs": [
-      "D:\\SAAD\\PCB\\Acqua Node V1.2\\README.md"
+      "D:\\SAAD\\PCB\\Acqua Node V1.2\\README.md",
+      "D:\\SAAD\\Easy Eda\\PCB\\Acqua Node\\Acqua Node V1.3\\README.md"
     ],
     "boards": [
       {
@@ -48,6 +49,30 @@
           "schematics": []
         },
         "bomMd": "acqua-node-bom.md"
+      },
+      {
+        "key": "v1-3",
+        "label": "Acqua Node V1.3",
+        "dir": "D:/SAAD/Easy Eda/PCB/Acqua Node/Acqua Node V1.3",
+        "github": null,
+        "step": "D:/SAAD/Easy Eda/PCB/Acqua Node/Acqua Node V1.3/3D Step File/3D_PCB1_2026-12-17.step",
+        "glb": "/models/acqua-node/v1-3.glb",
+        "images": {
+          "render3d": {
+            "src": "/images/projects/acqua-node/v1-3-render3d.webp",
+            "from": "D:/SAAD/Easy Eda/PCB/Acqua Node/Acqua Node V1.3/Image/3D/3D_PCB1_2026-12-17.png",
+            "width": 1800,
+            "height": 1426
+          },
+          "top2d": {
+            "from": "D:/SAAD/Easy Eda/PCB/Acqua Node/Acqua Node V1.3/Image/2D/Top Side/2D_PCB1_2026-12-17.png"
+          },
+          "bottom2d": {
+            "from": "D:/SAAD/Easy Eda/PCB/Acqua Node/Acqua Node V1.3/Image/2D/Bottom Side/2D_PCB1_2026-12-17 (1).png"
+          },
+          "schematics": []
+        },
+        "bomMd": "acqua-node-v1-3-bom.md"
       }
     ]
   },

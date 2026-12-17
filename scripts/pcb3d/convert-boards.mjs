@@ -14,7 +14,7 @@ for (const p of manifest) for (const b of p.boards) {
   if (!b.step) continue;
   if (only.length && !only.includes(`${p.slug}${b.key ? "/" + b.key : ""}`)) continue;
   // layoutOutdated: the STEP is newer than the 2D images / render / P&P, so use the STEP alone.
-  const img = (k) => (!b.layoutOutdated && b.images?.[k]?.from ? path.join("D:/SAAD/PCB", b.images[k].from) : "-");
+  const img = (k) => (!b.layoutOutdated && b.images?.[k]?.from ? path.resolve("D:/SAAD/PCB", b.images[k].from) : "-");
   // Pick & Place xlsx (folder is "Pick & Place File" or "Pick&Place File")
   const ppDir = b.dir && existsSync(b.dir) ? readdirSync(b.dir).find((d) => /pick/i.test(d)) : null;
   const ppFile = ppDir ? readdirSync(path.join(b.dir, ppDir)).find((f) => /.xlsx$/i.test(f)) : null;

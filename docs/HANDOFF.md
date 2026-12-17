@@ -3,7 +3,7 @@
 Read this first instead of re-exploring the code. Update it (and push) after
 every finished task. Public repo: no secrets, private emails or private links.
 
-**Last updated:** 2026-11-28 · **Last commit:** `git log -1`
+**Last updated:** 2026-12-18 · **Last commit:** `git log -1`
 
 ## 1. State
 
@@ -46,11 +46,12 @@ every finished task. Public repo: no secrets, private emails or private links.
 - **CV update:** latest CV = private repo `smsaad-181/Saad-CV` (also `D:\CV\CV`). Clone to scratch → diff `main.tex` vs `src/content/resume/cv.json` → update JSON word for word (`--`→"–", `\textbf{x}`→`**x**`) → `npm run cv:import -- "<pdf>"` → build → compare line breaks with the PDF.
 - **Big UI work that went well:** research → design-system doc → parallel agents that each own separate files, all previewing one `npm run dev` (hot reload) → 4 read-only reviewers (visual, UX, layout metrics, qa-reviewer) → apply safe fixes → owner decides the rest. Reviewers measure the built site on 4321; run fix agents on another dev port (4322) so they don't disturb them.
 - **Tool quirks (Windows):** write multi-line scripts with the Write tool, not bash heredocs/`node -e` (backslashes and quotes get mangled; a `\S` became `S` once). After `git stash`/checkout files may be CRLF → strip `\r` before scripted string edits. `set -o pipefail` before outward commands. Stage files by name. Stuck port: `netstat -ano | grep 4321` → `taskkill //PID <pid> //T //F`. Playwright: `innerWidth` only inside `page.evaluate`; full-page screenshots go blank below the fold (shoot per viewport).
-- **3D pipeline:** `scripts/pcb3d/` (tools in git-ignored `pcbtools/`), one board at a time, `node --max-old-space-size=3000`.
+- **3D pipeline:** `scripts/pcb3d/` (tools in git-ignored `pcbtools/`), one board at a time, `node --max-old-space-size=3000`. `D:\SAAD\PCB` no longer exists (Dec 2026): boards are now under `D:\SAAD\Easy Eda\PCB\` and `D:\SAAD\Borgo_LAB\`; manifest image `from` paths may be absolute. Never put a private repo URL in the manifest (this repo is public).
 - **Local-only skills** (in `.git/info/exclude`): `.claude/skills/web-design-guidelines/`, `.claude/skills/emil-*/`.
 
 ## 5. Log (newest first)
 
+- **2026-12-18** — Acqua Node: added V1.3 (ESP32-C3, 2 relays, JSN-SR04T) as a second version beside V1.2, like Home Automation (versions, gallery, 3D model `models/acqua-node/v1-3.glb`). Facts from the V1.3 README. Relays shown as SRD-05VDC-SL-C (schematic); the V1.3 BOM export still says 24 V. The V1.3 repo is private, so the site has no link to it.
 - **2026-11-28** — Premium redesign "Midnight Lab" of the whole site (`1381bb4`), then Projects page + cards restored to the previous version at Saad's request (`234593c`). Pushed with this handoff.
 - **2026-11-27** — Removed "See it in" + all status badges (`6f14d39`); hero redesign with photo circle (`de5c185`); resume synced to latest CV, SIoT name (`57d750d`); 4-agent UI fixes + Journey logos (`8576669`).
 - **2026-11-26** — Name/title/company site-wide, skills with official logos (`740ef38`); TinaCMS removed (`1ed1e37`); resume = exact PDF copy with Bitstream Charter (`8858f2d`, `62c5ac5`).

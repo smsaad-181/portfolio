@@ -4,6 +4,7 @@
   "location": "Dhaka, Bangladesh",
   "email": "smsaad181@gmail.com",
   "summary": "Embedded Systems and PCB Design Engineer with 4+ years of hands-on experience building IoT products with ESP32, Arduino and Raspberry Pi. Skilled in embedded C/C++ firmware, FreeRTOS and 2-layer PCB design in EasyEDA and KiCad. Builds real-time, sensor-based systems that connect hardware to the cloud over LoRaWAN, MQTT, Wi-Fi and RS485/Modbus for smart manufacturing and industrial automation.",
+  "heroIntro": "4+ years of hands-on experience building IoT products with ESP32, Arduino and Raspberry Pi. I design 2-layer PCBs in EasyEDA and KiCad, write embedded C/C++ firmware with FreeRTOS, and connect hardware to the cloud over LoRaWAN, MQTT, Wi-Fi and RS485/Modbus.",
   "avatar": {
     "src": "/images/avatar.jpg",
     "alt": "Sultan Mahmud Saad — Embedded Engineer & PCB Designer"

@@ -18,7 +18,7 @@ every finished task. Public repo: no secrets, private emails or private links.
 ## 2. Saad's decisions (don't undo without asking)
 
 - Name "Sultan Mahmud Saad"; title "Embedded Engineer & PCB Designer"; company "SIoT — Southern Innovation of Technology".
-- Hero: name on one line, graduation photo (`src/assets/profile/hero-photo.jpg`) in a gradient ring + current-role card (no availability card on Home, Saad 28 Dec; the badge stays on About and Contact, from `availability` in `saad.json`); buttons "About me" + "Download CV". About uses the same photo.
+- Hero: name on one line, graduation photo (`src/assets/profile/hero-photo.jpg`) in a gradient ring + current-role card (no availability card on Home, Saad 28 Dec; the badge stays on About and Contact, from `availability` in `saad.json`); buttons "View projects" + "Download CV" (28 Dec, was "About me"); short intro from `heroIntro` in `saad.json`. About uses the same photo.
 - No "Prototype"/status labels anywhere; no "See it in" links in "What I do".
 - **Projects page + project cards = the pre-redesign version** (grid of all 16 cards; he preferred it to the featured+table design, 28 Nov). Project detail pages keep the redesign.
 - Resume page = exact copy of his LaTeX PDF; phone + referees published (only in `src/content/resume/cv.json`).
@@ -27,10 +27,10 @@ every finished task. Public repo: no secrets, private emails or private links.
 ## 3. Open
 
 **Questions waiting for Saad** (asked 28 Nov):
-1. Primary hero button "View projects" instead of "About me"? (UX review: nothing on the first screen leads to his work.)
+1. ~~Primary hero button "View projects"~~ done 28 Dec.
 2. Faster page transition (start loading during the cover)?
-3. Shorter 1–2 sentence hero text (full summary stays on About)?
-4. Compact Home timeline (Home repeats the About timeline)?
+3. ~~Shorter hero text~~ done 28 Dec (`heroIntro`).
+4. ~~Compact Home timeline~~ done 28 Dec (no bullets or certifications on Home).
 5. Dashboard screenshots with empty data ("Connecting…", "–") — real screenshots or hide?
 6. OK that the "Current role" box was removed from Home's About section?
 7. A second (workbench/professional) photo for one of Home/About?
@@ -54,6 +54,7 @@ every finished task. Public repo: no secrets, private emails or private links.
 
 ## 5. Log (newest first)
 
+- **2026-12-28** — Home polish (Saad approved): short hero intro, "View projects" main button, compact experience/education timeline, neutral "n versions" badge on project cards, shorter Projects intro, even hero buttons on phones.
 - **2026-12-28** — UI polish with the `frontend-design` + `frontend-ui-engineering` skills (local-only in `.claude/skills/`, git-excluded): removed every "// label" eyebrow and all-caps mono labels site-wide (Rubik sentence case; mono only for tags), neutral version chips. About: no availability badge, bio as titled rows (`bioTitles` in `saad.json`; Saad rejected a facts/icons version), one aligned grid, SSC school logo (from bpghs.edu.bd), even certification grid, phone location-line clip fixed. See `docs/DESIGN-SYSTEM.md` rule 3. Certification logos: IOSH policy forbids individuals using its logo; issuers of EOSH, Fire Safety and IPS unknown — ask Saad.
 - **2026-12-28** — Home hero: removed the "Open to hardware / embedded roles · Dhaka or remote" card under the photo (Saad, `6a197d7`), briefly removed from About and Contact too (`cbe3d59`), then restored there at Saad's request. Project folder is now `D:\Portfolio\portfolio` (was `D:\Portfolio\portfolio-kiro-scaffold\portfolio`). Drive D (Toshiba HDD, disk 1) logged disk errors (Event 51) and failed reads until a restart — keep work pushed.
 - **2026-12-28** — Removed the old Kiro folder `.kiro/` (its rules were already in `CLAUDE.md`, `.claude/` and `docs/spec/`); references updated. Restore with `git checkout 8a6d2ba -- .kiro`.

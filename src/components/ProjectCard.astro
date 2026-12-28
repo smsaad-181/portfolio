@@ -147,14 +147,15 @@ const displayTags = tags.slice(0, 3);
     align-items: center;
     gap: 6px;
     padding: 4px 10px;
+    border: 1px solid var(--border);
     border-radius: var(--radius-pill);
-    background: var(--gradient-accent);
-    color: var(--text-on-accent);
+    background: var(--bg-surface);
+    color: var(--text-primary);
     font-family: var(--font-body);
     font-size: var(--fs-12);
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0;
-    box-shadow: 0 4px 12px var(--accent-glow);
+    box-shadow: var(--shadow-sm);
   }
 
   .project-card__meta,

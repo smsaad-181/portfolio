@@ -43,6 +43,8 @@ const profile = defineCollection({
     location: z.string(),
     email: z.email(),
     summary: z.string(),
+    // Short Home hero intro (2–3 lines); falls back to `summary`.
+    heroIntro: z.string().min(1).optional(),
     avatar: imageSchema,
     socialLinks: z.object({
       github: blankable(urlSchema),

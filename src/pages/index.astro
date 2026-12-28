@@ -2,8 +2,8 @@
 /**
  * Homepage — /
  * Hero in Saad's chosen style: "Hello, I'm", gradient name on one line, role
- * pill, CV summary, actions, labelled profile links and real counts, with
- * flowing line-art and glows; on the right his photo in a gradient ring with
+ * pill, a short intro (heroIntro), "View projects" + "Download CV", labelled
+ * profile links and real counts, with flowing line-art and glows; on the right his photo in a gradient ring with
  * his current role as a small card (availability card removed, Saad 28 Dec 2026). Then "About me" (text +
  * one facts card), "What I do" (3 area cards with their tools), the first 6
  * projects in Saad's order (`order`), an experience/education timeline
@@ -39,7 +39,6 @@ const skillGroups = await getSkillGroups();
 const skillCount = skillGroups.reduce((n, g) => n + g.skills.length, 0);
 const currentJob = (await getCollection("experience")).find((e) => e.data.current);
 const education = (await getCollection("education")).sort((a, b) => b.data.year - a.data.year);
-const certifications = (await getCollection("certifications")).map((c) => c.data.name);
 const boardCount = published.reduce((n, p) => n + p.data.models.filter((m) => publicFileExists(m.src)).length, 0);
 // Real counts from the content unless Saad has entered his own stats.
 const stats = profile.data.stats?.length
@@ -66,7 +65,7 @@ const ICONS: Record<string, string> = {
 // Hero photo: Saad's graduation photo (27 Nov 2026), square crop, shown in a circle.
 const person = await personJsonLd(heroPhoto);
 // Hyphenated words ("2-layer", "sensor-based") never break at the hyphen.
-const summaryParts = profile.data.summary.split(/(\S+-\S+)/);
+const summaryParts = (profile.data.heroIntro ?? profile.data.summary).split(/(\S+-\S+)/);
 
 // Flowing line-art for the hero background: a family of cubic curves whose
 // four points each drift by a fixed step per line, which reads as silk/waves.
@@ -160,8 +159,8 @@ const areas = [
         <p class="hero__bio hero-in" style="--in: 2">{summaryParts.map((p, i) => (i % 2 ? <span class="nobr">{p}</span> : p))}</p>
 
         <div class="hero__actions hero-in" style="--in: 3">
-          <a href={pageUrl("/about/")} class="btn btn--primary">
-            <Icon name="user" size={18} /> About me
+          <a href={pageUrl("/projects/")} class="btn btn--primary">
+            <Icon name="pcb" size={18} /> View projects
           </a>
           <ResumeButton variant="secondary" />
         </div>
@@ -281,7 +280,7 @@ const areas = [
            
             title="Projects"
             id="featured-heading"
-            description="Boards I designed in EasyEDA. Every project has an interactive 3D board where you can identify each placed part; stacked cards hold several board versions."
+            description="Boards I designed in EasyEDA, each with an interactive 3D model you can explore part by part."
           />
           <a href={pageUrl("/projects/")} class="link-arrow work-head__all">
             All {published.length} projects <span class="link-arrow__icon" aria-hidden="true"><Icon name="arrow" size={16} /></span>
@@ -317,21 +316,6 @@ const areas = [
             <div class="card timeline__body">
               <h3 class="timeline__title">{currentJob.data.role}</h3>
               <p class="timeline__where">{currentJob.data.company}</p>
-              <ul class="timeline__points">
-                {currentJob.data.bullets.slice(0, 3).map((b) => <li>{b}</li>)}
-              </ul>
-            </div>
-          </li>
-        )}
-        {certifications.length > 0 && (
-          <li class="timeline__item" data-reveal>
-            <p class="timeline__when">Training</p>
-            <span class="timeline__dot"><Icon name="award" size={18} /></span>
-            <div class="card timeline__body">
-              <h3 class="timeline__title">Certifications</h3>
-              <ul class="timeline__certs" role="list">
-                {certifications.map((c) => <li>{c}</li>)}
-              </ul>
             </div>
           </li>
         )}
@@ -812,6 +796,20 @@ const areas = [
     }
 
     .hero__actions { order: 1; margin-bottom: var(--space-6); }
+
+    /* Both buttons share the row evenly; they wrap to full width if too narrow */
+    .hero__content > .hero__actions {
+      justify-self: stretch;
+      gap: var(--space-2);
+    }
+
+    .hero__content > .hero__actions :global(.btn) {
+      flex: 1 1 auto;
+      justify-content: center;
+      padding-inline: var(--space-3);
+      white-space: nowrap;
+    }
+
     .hero__card { order: 2; margin-bottom: var(--space-6); }
     .hero__bio { order: 3; justify-self: stretch; }
     .hero__social { order: 4; }
@@ -1064,7 +1062,7 @@ const areas = [
 
   .timeline__body {
     grid-area: body;
-    padding: var(--space-4) var(--space-6) var(--space-6);
+    padding: var(--space-4) var(--space-6);
   }
 
   .timeline__title {
@@ -1080,49 +1078,11 @@ const areas = [
   }
 
   .timeline__result {
-    margin: var(--space-3) 0 0;
+    margin: var(--space-1) 0 0;
     font-family: var(--font-body);
     font-size: var(--fs-14);
     text-transform: none;
     letter-spacing: 0;
-    color: var(--text-secondary);
-  }
-
-  .timeline__points {
-    margin: var(--space-4) 0 0;
-    padding-left: 1.1em;
-    font-size: var(--fs-14);
-    color: var(--text-secondary);
-  }
-
-  .timeline__points li + li {
-    margin-top: var(--space-1);
-  }
-
-  .timeline__certs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-    margin: var(--space-3) 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  /* Same look as TagChip (mono 12 px chip); may wrap on narrow phones */
-  .timeline__certs li {
-    display: inline-flex;
-    align-items: center;
-    min-height: 1.5rem;
-    margin: 0;
-    padding: 0 var(--space-2);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-sm);
-    background: var(--bg-elevated);
-    font-family: var(--font-mono);
-    font-size: var(--fs-12);
-    font-weight: 500;
-    line-height: 1.5;
-    letter-spacing: 0.02em;
     color: var(--text-secondary);
   }
 

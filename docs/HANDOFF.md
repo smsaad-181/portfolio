@@ -13,7 +13,7 @@ every finished task. Public repo: no secrets, private emails or private links.
 | Local | `npm run build:site` → `npm run preview` → http://localhost:4321/portfolio/ (or `npm run dev`) |
 | Gates (all must pass) | `npm run check` 0/0/0 · `build:site` · `check:links` 0 broken · `check:drafts` · `audit:pages` 0 (needs preview running) |
 | Design | `docs/DESIGN-SYSTEM.md` — "Midnight Lab": Saad's violet identity made premium (one accent, gradient in few places, Rubik + mono labels, shared classes in `global.css`) |
-| Rules | `CLAUDE.md`. Colours only in `src/styles/tokens.css`. Content = files in `src/content/` (no CMS). Never invent facts. Never edit `.kiro/`. |
+| Rules | `CLAUDE.md`. Colours only in `src/styles/tokens.css`. Content = files in `src/content/` (no CMS). Never invent facts. `.kiro/` was removed 28 Dec 2026 (restore: `git checkout 8a6d2ba -- .kiro`). |
 
 ## 2. Saad's decisions (don't undo without asking)
 
@@ -53,6 +53,7 @@ every finished task. Public repo: no secrets, private emails or private links.
 
 ## 5. Log (newest first)
 
+- **2026-12-28** — Removed the old Kiro folder `.kiro/` (its rules were already in `CLAUDE.md`, `.claude/` and `docs/spec/`); references updated. Restore with `git checkout 8a6d2ba -- .kiro`.
 - **2026-12-18** — Acqua Node: added V1.3 (ESP32-C3, 2 relays, JSN-SR04T) as a second version beside V1.2, like Home Automation (versions, gallery, 3D model `models/acqua-node/v1-3.glb`). Facts from the V1.3 README. Relays shown as SRD-05VDC-SL-C (schematic); the V1.3 BOM export still says 24 V. The V1.3 repo is private, so the site has no link to it.
 - **2026-11-28** — Premium redesign "Midnight Lab" of the whole site (`1381bb4`), then Projects page + cards restored to the previous version at Saad's request (`234593c`). Pushed with this handoff.
 - **2026-11-27** — Removed "See it in" + all status badges (`6f14d39`); hero redesign with photo circle (`de5c185`); resume synced to latest CV, SIoT name (`57d750d`); 4-agent UI fixes + Journey logos (`8576669`).

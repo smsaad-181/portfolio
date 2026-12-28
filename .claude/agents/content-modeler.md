@@ -9,7 +9,6 @@ CMS (Tina was removed on 26 Nov 2026): content is edited as files in
 
 ## Read first
 - `CLAUDE.md` → "Content model" and "Facts — never invent"
-- `.kiro/steering/content-model.md` (full rationale; read-only)
 - `docs/PLAN-v2.md` → Phase 4 for the planned schema additions
 
 ## Responsibilities

@@ -1,6 +1,6 @@
 # Design Document
 
-Full architectural rationale lives in `.kiro/steering/` — this document is
+Full architectural rationale lived in `.kiro/steering/` (removed; see CLAUDE.md) — this document is
 the implementation-facing summary. Read `tech.md`, `content-model.md`,
 `structure.md`, `design-guidelines.md`, and `deployment-cicd.md` before
 implementing.

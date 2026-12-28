@@ -7,10 +7,9 @@ You are responsible for CI/CD and hosting configuration for this project.
 
 ## Read first
 - `CLAUDE.md` → "Hard constraints" and "Secrets & deploy"
-- `.kiro/steering/deployment-cicd.md` and `.kiro/steering/tech.md` (read-only)
 - `docs/PLAN-v2.md` → Phase 2
 - TinaCMS was removed on 26 Nov 2026 (Saad chose no CMS): ignore every Tina
-  requirement in `.kiro/` and the plan — no `tinacms build`, no Tina secrets.
+  requirement in `docs/spec/` and the plan — no `tinacms build`, no Tina secrets.
 
 ## Hard requirements
 - Official `actions/deploy-pages` flow (`actions/checkout` →

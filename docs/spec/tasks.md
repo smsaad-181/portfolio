@@ -1,6 +1,6 @@
 # Implementation Plan
 
-Read `requirements.md` and `design.md` (and all of `.kiro/steering/`) before
+Read `requirements.md` and `design.md` before
 starting. Use `.claude/skills/portfolio-content-seed/` when seeding real
 content in Task 9 — don't load it earlier, it's on-demand reference material,
 not architectural context.

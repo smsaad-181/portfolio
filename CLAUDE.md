@@ -9,8 +9,8 @@ hiring managers. Every page must be accurate, fast, and accessible.
 - **Current plan:** `docs/PLAN-v2.md` — work **one phase at a time**; a phase is
   done only when its acceptance criteria pass, with evidence.
 - **Spec:** `docs/spec/` (requirements, design, tasks).
-- **Full rationale:** `.kiro/steering/*.md`. `.kiro/` belongs to Kiro — read it,
-  never edit it.
+- **Original Kiro rationale:** the `.kiro/` folder was removed on 28 Dec 2026
+  (its rules live in this file). Restore it with `git checkout 8a6d2ba -- .kiro`.
 
 ## Stack & commands
 
@@ -32,14 +32,14 @@ TypeScript strict · npm · Node ≥ 22.23.4 (`.nvmrc`).
 Credentials: root `.env` (copy `.env.example`). Every `.env*` except the
 template is git-ignored — verify with `git check-ignore .env` before any commit.
 
-## Hard constraints (do not change without re-reading `.kiro/steering/tech.md`)
+## Hard constraints (do not change without asking Saad)
 
 - `astro.config.mjs`: `site: "https://smsaad-181.github.io"`, `base: "/portfolio"`,
   `output: "static"`, `trailingSlash: "always"`.
 - **Never** `output: "server"` or an SSR adapter. GitHub Pages is static-only.
 - **No CMS** (Saad, 26 Nov 2026): TinaCMS was removed — he didn't want a Tina
   Cloud account; content changes go through Claude or GitHub. The Tina parts of
-  `.kiro/` and `docs/spec/` are superseded. To bring a CMS back, restore
+  `docs/spec/` are superseded. To bring a CMS back, restore
   `tina/` from git history (`git checkout 55900ea -- tina`), its npm packages
   and its CI step.
 - `src/pages/404.astro` must exist (GitHub Pages fallback).

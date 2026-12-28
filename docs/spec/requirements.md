@@ -4,7 +4,7 @@
 Build a static Astro portfolio website for Sultan Mahmud ("Saad"), a Hardware
 Engineer, deployed to GitHub Pages via GitHub Actions, with all content
 editable after launch through a Tina CMS admin UI backed by Tina Cloud. See
-`.kiro/steering/` for full architectural context and constraints before
+`CLAUDE.md` for full architectural context and constraints before
 implementing anything below.
 
 ## Requirements

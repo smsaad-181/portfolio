@@ -1,5 +1,5 @@
-// Kiro: this file encodes a load-bearing decision — do not change
-// `site`/`base`/`output` without re-reading .kiro/steering/tech.md first.
+// Load-bearing decision: do not change `site`/`base`/`output` without
+// asking Saad (GitHub Pages project site, static only).
 //
 // Repo is smsaad-181/portfolio (a project site), so the deployed URL is
 // https://smsaad-181.github.io/portfolio/ — NOT the domain root. Every

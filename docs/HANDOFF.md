@@ -18,7 +18,7 @@ every finished task. Public repo: no secrets, private emails or private links.
 ## 2. Saad's decisions (don't undo without asking)
 
 - Name "Sultan Mahmud Saad"; title "Embedded Engineer & PCB Designer"; company "SIoT — Southern Innovation of Technology".
-- Hero: name on one line, graduation photo (`src/assets/profile/hero-photo.jpg`) in a gradient ring + current-role card (no availability badge anywhere, Saad 28 Dec: the `availability` field was removed from `saad.json`; add it back to show the badge on About and Contact); buttons "About me" + "Download CV". About uses the same photo.
+- Hero: name on one line, graduation photo (`src/assets/profile/hero-photo.jpg`) in a gradient ring + current-role card (no availability card on Home, Saad 28 Dec; the badge stays on About and Contact, from `availability` in `saad.json`); buttons "About me" + "Download CV". About uses the same photo.
 - No "Prototype"/status labels anywhere; no "See it in" links in "What I do".
 - **Projects page + project cards = the pre-redesign version** (grid of all 16 cards; he preferred it to the featured+table design, 28 Nov). Project detail pages keep the redesign.
 - Resume page = exact copy of his LaTeX PDF; phone + referees published (only in `src/content/resume/cv.json`).
@@ -53,7 +53,7 @@ every finished task. Public repo: no secrets, private emails or private links.
 
 ## 5. Log (newest first)
 
-- **2026-12-28** — Home hero: removed the "Open to hardware / embedded roles · Dhaka or remote" card under the photo (Saad, `6a197d7`), then the same badge on About and Contact (field removed from `saad.json`). Project folder is now `D:\Portfolio\portfolio` (was `D:\Portfolio\portfolio-kiro-scaffold\portfolio`). Drive D (Toshiba HDD, disk 1) logged disk errors (Event 51) and failed reads until a restart — keep work pushed.
+- **2026-12-28** — Home hero: removed the "Open to hardware / embedded roles · Dhaka or remote" card under the photo (Saad, `6a197d7`), briefly removed from About and Contact too (`cbe3d59`), then restored there at Saad's request. Project folder is now `D:\Portfolio\portfolio` (was `D:\Portfolio\portfolio-kiro-scaffold\portfolio`). Drive D (Toshiba HDD, disk 1) logged disk errors (Event 51) and failed reads until a restart — keep work pushed.
 - **2026-12-28** — Removed the old Kiro folder `.kiro/` (its rules were already in `CLAUDE.md`, `.claude/` and `docs/spec/`); references updated. Restore with `git checkout 8a6d2ba -- .kiro`.
 - **2026-12-18** — Acqua Node: added V1.3 (ESP32-C3, 2 relays, JSN-SR04T) as a second version beside V1.2, like Home Automation (versions, gallery, 3D model `models/acqua-node/v1-3.glb`). Facts from the V1.3 README. Relays shown as SRD-05VDC-SL-C (schematic); the V1.3 BOM export still says 24 V. The V1.3 repo is private, so the site has no link to it.
 - **2026-11-28** — Premium redesign "Midnight Lab" of the whole site (`1381bb4`), then Projects page + cards restored to the previous version at Saad's request (`234593c`). Pushed with this handoff.

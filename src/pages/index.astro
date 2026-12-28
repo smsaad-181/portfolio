@@ -4,7 +4,7 @@
  * Hero in Saad's chosen style: "Hello, I'm", gradient name on one line, role
  * pill, CV summary, actions, labelled profile links and real counts, with
  * flowing line-art and glows; on the right his photo in a gradient ring with
- * his current role and availability as small cards. Then "About me" (text +
+ * his current role as a small card (availability card removed, Saad 28 Dec 2026). Then "About me" (text +
  * one facts card), "What I do" (3 area cards with their tools), the first 6
  * projects in Saad's order (`order`), an experience/education timeline
  * (dates | rail | cards) and the CV CTA. Layout follows docs/DESIGN-SYSTEM.md:
@@ -215,12 +215,6 @@ const areas = [
           <p class="hero__card hero__card--role">
             <span class="hero__card-icon" aria-hidden="true"><Icon name="briefcase" size={16} /></span>
             <span><span class="sr-only">Current role: </span><span class="hero__card-label">{currentJob.data.role}</span><span class="hero__card-value">{currentJob.data.company.split(" — ")[0]} · {city}</span></span>
-          </p>
-        )}
-        {profile.data.availability && (
-          <p class="hero__card hero__card--avail">
-            <span class="hero__card-dot" aria-hidden="true"></span>
-            <span class="hero__card-value">{profile.data.availability}</span>
           </p>
         )}
       </div>
@@ -734,11 +728,6 @@ const areas = [
     left: -6%;
   }
 
-  .hero__card--avail {
-    bottom: 4%;
-    right: 0; /* stays inside the content edge */
-  }
-
   .hero__card-icon {
     display: grid;
     place-items: center;
@@ -759,20 +748,6 @@ const areas = [
   .hero__card-value {
     display: block;
     color: var(--text-secondary);
-  }
-
-  .hero__card--avail .hero__card-value {
-    color: var(--text-primary);
-    font-weight: 500;
-  }
-
-  .hero__card-dot {
-    flex: none;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--status-completed);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--status-completed) 25%, transparent);
   }
 
   .nobr {
@@ -839,8 +814,7 @@ const areas = [
     }
 
     .hero__actions { order: 1; margin-bottom: var(--space-6); }
-    .hero__card { order: 2; margin-bottom: var(--space-3); }
-    .hero__card--avail { margin-bottom: var(--space-6); }
+    .hero__card { order: 2; margin-bottom: var(--space-6); }
     .hero__bio { order: 3; justify-self: stretch; }
     .hero__social { order: 4; }
     .hero__stats { order: 5; justify-self: stretch; }

@@ -44,7 +44,6 @@ const gid = (category: string) => `grp-${category.replace(/\W+/g, "-")}`;
 >
   <section class="page-head" aria-labelledby="skills-title">
     <div class="container">
-      <p class="section-label">// toolbox</p>
       <h1 class="page-title" id="skills-title">Skills &amp; tools</h1>
       <p class="page-lead">{total} tools, languages and protocols, grouped by area.</p>
     </div>
@@ -136,10 +135,9 @@ const gid = (category: string) => `grp-${category.replace(/\W+/g, "-")}`;
 
   .skill-group__count {
     margin: var(--space-3) 0 0;
-    font-family: var(--font-mono);
-    font-size: var(--fs-12);
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
+    font-family: var(--font-body);
+    font-size: var(--fs-14);
+    letter-spacing: 0;
     color: var(--text-muted);
   }
 

@@ -63,6 +63,9 @@ const profile = defineCollection({
       .optional(),
     // About page bio: who I am / what I build / what I'm looking for.
     bio: z.array(z.string().min(1)).max(4).optional(),
+    // Optional short heading for each `bio` paragraph on the About page,
+    // in the same order (e.g. "Background", "What I do", "What's next").
+    bioTitles: z.array(z.string().min(1)).max(4).optional(),
     // e.g. "Open to hardware / embedded roles · Dhaka or remote"
     availability: z.string().optional(), // empty = hidden
   }),

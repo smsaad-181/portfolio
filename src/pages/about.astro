@@ -1,9 +1,12 @@
 ---
 /**
  * About page — /about/
- * Page head (name, role, availability, profiles) with the graduation photo in
- * a gradient ring, the bio as one readable column, experience as a timeline,
- * education and certifications side by side, and a link to /skills/.
+ * Page head (name, role, profiles) with the graduation photo in a gradient
+ * ring. Every section below shares one grid: heading on the left, content in
+ * the right column. "Who I am" shows the bio paragraphs as titled rows
+ * (bioTitles); experience is a timeline; education (with school logos) sits above
+ * an even grid of certifications; then a link to /skills/. No availability
+ * badge here (Saad, 28 Dec 2026); Contact still shows it.
  */
 import BaseLayout from "@layouts/BaseLayout.astro";
 import SectionHeading from "@components/SectionHeading.astro";
@@ -38,6 +41,7 @@ const links = [
   data.socialLinks.oshwlab && { name: "oshwlab" as const, label: "OSHWLab", href: data.socialLinks.oshwlab },
 ].filter((l): l is { name: "linkedin" | "github" | "oshwlab"; label: string; href: string } => Boolean(l));
 const bio = data.bio?.length ? data.bio : [data.summary];
+const bioTitles = data.bioTitles ?? [];
 ---
 
 <BaseLayout title="About" description={`About ${data.name}, ${data.title} in ${data.location}. ${data.summary}`}>
@@ -47,15 +51,11 @@ const bio = data.bio?.length ? data.bio : [data.summary];
   <section class="page-head about-head" aria-labelledby="about-title">
     <div class="container about-head__inner">
       <div class="about-head__text">
-        <p class="section-label">// about me</p>
         <h1 class="page-title" id="about-title">{data.name}</h1>
         <ul class="meta-row about-head__meta" role="list">
           <li>{data.title}</li>
           <li>{data.location}</li>
         </ul>
-        {data.availability && (
-          <p class="availability"><span class="availability__dot" aria-hidden="true"></span>{data.availability}</p>
-        )}
         <ul class="about-head__links" role="list" aria-label="Profiles and email">
           {links.map((l) => (
             <li>
@@ -89,9 +89,14 @@ const bio = data.bio?.length ? data.bio : [data.summary];
   <!-- ── Bio ───────────────────────────────────────────────────────────── -->
   <section class="section section--first" aria-labelledby="bio-heading">
     <div class="container split">
-      <SectionHeading label="// bio" title="Who I am" id="bio-heading" />
+      <SectionHeading title="Who I am" id="bio-heading" />
       <div class="bio">
-        {bio.map((para) => <p>{para}</p>)}
+        {bio.map((para, i) => (
+          <div class:list={["bio__part", { "bio__part--lead": i === 0 }]}>
+            {bioTitles[i] && <h3 class="bio__title">{bioTitles[i]}</h3>}
+            <p class="bio__text">{para}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -99,7 +104,7 @@ const bio = data.bio?.length ? data.bio : [data.summary];
   <!-- ── Experience ─────────────────────────────────────────────────────── -->
   <section class="section" aria-labelledby="experience-heading">
     <div class="container split">
-      <SectionHeading label="// career" title="Experience" id="experience-heading" />
+      <SectionHeading title="Experience" id="experience-heading" />
       <ol class="timeline" role="list">
         {experiences.map((exp) => (
           <li class="timeline__item">
@@ -129,9 +134,9 @@ const bio = data.bio?.length ? data.bio : [data.summary];
   <!-- ── Education & certifications ─────────────────────────────────────── -->
   <section class="section" aria-labelledby="education-heading">
     <div class="container split">
-      <SectionHeading label="// background" title="Education & certifications" id="education-heading" />
+      <SectionHeading title="Education & certifications" id="education-heading" />
       <div class="edu">
-        <div class="edu__col">
+        <div class="edu__group">
           <h3 class="edu__head">Education</h3>
           <ol class="stack" role="list">
             {educations.map((e) => (
@@ -156,9 +161,9 @@ const bio = data.bio?.length ? data.bio : [data.summary];
           </ol>
         </div>
         {certs.length > 0 && (
-          <div class="edu__col">
+          <div class="edu__group">
             <h3 class="edu__head">Certifications &amp; training</h3>
-            <ul class="stack" role="list">
+            <ul class="cert-grid" role="list">
               {certs.map((c) => (
                 <li class="card edu__item edu__item--cert">
                   <span class="edu__mark" aria-hidden="true"><Icon name="award" size={18} /></span>
@@ -176,14 +181,11 @@ const bio = data.bio?.length ? data.bio : [data.summary];
   </section>
 
   <!-- ── Link to the Skills page ───────────────────────────────────────── -->
-  <section class="section section--last" aria-label="Skills">
-    <div class="container">
-      <a href={pageUrl("/skills/")} class="card card--feature toolbox" data-reveal>
-        <span class="toolbox__text">
-          <span class="section-label">// toolbox</span>
-          <span class="toolbox__title">Skills &amp; tools</span>
-          <span class="toolbox__desc">{skillCount} tools, languages and protocols, from EasyEDA and ESP32 to Modbus, MQTT and LoRaWAN.</span>
-        </span>
+  <section class="section section--last" aria-labelledby="skills-heading">
+    <div class="container split">
+      <SectionHeading title="Skills & tools" id="skills-heading" />
+      <a href={pageUrl("/skills/")} class="card toolbox">
+        <span class="toolbox__desc">{skillCount} tools, languages and protocols, from EasyEDA and ESP32 to Modbus, MQTT and LoRaWAN.</span>
         <span class="link-arrow">See all skills <span class="link-arrow__icon" aria-hidden="true">→</span></span>
       </a>
     </div>
@@ -201,29 +203,6 @@ const bio = data.bio?.length ? data.bio : [data.summary];
 
   .about-head__meta {
     margin-top: var(--space-4);
-  }
-
-  .availability {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    margin: var(--space-6) 0 0;
-    padding: var(--space-1) var(--space-4);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-pill);
-    background: var(--bg-surface);
-    font-size: var(--fs-14);
-    font-weight: 500;
-    color: var(--text-primary);
-  }
-
-  .availability__dot {
-    flex: none;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--status-completed);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--status-completed) 20%, transparent);
   }
 
   .about-head__links {
@@ -314,24 +293,45 @@ const bio = data.bio?.length ? data.bio : [data.summary];
     }
   }
 
-  /* Bio */
-  .bio {
-    max-width: 38rem;
+  /* Bio: the paragraphs as titled rows (heading left, text right) with thin
+     dividers; the first one is the lead. Text stays under ~75 characters. */
+  .bio__part {
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 40rem);
+    gap: var(--space-2) var(--space-8);
+    padding-block: var(--space-6);
+    border-top: 1px solid var(--border-subtle);
   }
 
-  .bio p {
+  .bio__part:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .bio__part:last-child {
+    padding-bottom: 0;
+  }
+
+  .bio__title {
     margin: 0;
-    font-size: var(--fs-18);
-    line-height: 1.7;
-    color: var(--text-secondary);
-  }
-
-  .bio p:first-child {
+    padding-top: 0.2em;
+    font-size: var(--fs-16);
+    font-weight: 600;
+    line-height: 1.5;
     color: var(--text-primary);
   }
 
-  .bio p + p {
-    margin-top: var(--space-6);
+  .bio__text {
+    margin: 0;
+    font-size: var(--fs-16);
+    line-height: 1.75;
+    color: var(--text-secondary);
+  }
+
+  .bio__part--lead .bio__text {
+    font-size: var(--fs-18);
+    line-height: 1.7;
+    color: var(--text-primary);
   }
 
   /* Experience timeline */
@@ -379,10 +379,9 @@ const bio = data.bio?.length ? data.bio : [data.summary];
 
   .timeline__dates {
     margin: 0;
-    font-family: var(--font-mono);
-    font-size: var(--fs-12);
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
+    font-family: var(--font-body);
+    font-size: var(--fs-14);
+    letter-spacing: 0;
     color: var(--text-muted);
   }
 
@@ -438,21 +437,29 @@ const bio = data.bio?.length ? data.bio : [data.summary];
     color: var(--text-secondary);
   }
 
-  /* Education & certifications: two aligned columns of cards */
+  /* Education (one column, school logos) above certifications (an even grid
+     of equal-height cards), both on the full content column. */
   .edu {
     display: grid;
+    gap: var(--space-12);
+  }
+
+  .cert-grid {
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-8) var(--space-6);
-    align-items: start;
+    grid-auto-rows: 1fr;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
   .edu__head {
     margin: 0 0 var(--space-4);
-    font-family: var(--font-mono);
-    font-size: var(--fs-12);
+    font-family: var(--font-body);
+    font-size: var(--fs-14);
     font-weight: 500;
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--text-muted);
   }
 
@@ -519,14 +526,14 @@ const bio = data.bio?.length ? data.bio : [data.summary];
     margin-top: var(--space-2);
   }
 
-  /* Skills link card */
+  /* Skills link card (in the content column, like every section above) */
   .toolbox {
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-end;
+    align-items: center;
     justify-content: space-between;
     gap: var(--space-4) var(--space-8);
-    padding: var(--space-8);
+    padding: var(--space-6);
     color: var(--text-primary);
   }
 
@@ -534,23 +541,8 @@ const bio = data.bio?.length ? data.bio : [data.summary];
     color: var(--text-primary);
   }
 
-  .toolbox__text {
-    display: grid;
-    max-width: 38rem;
-  }
-
-  .toolbox__text .section-label {
-    margin-bottom: var(--space-2);
-  }
-
-  .toolbox__title {
-    font-size: var(--fs-22);
-    font-weight: 700;
-    letter-spacing: var(--tracking-tight);
-  }
-
   .toolbox__desc {
-    margin-top: var(--space-2);
+    max-width: 32rem;
     color: var(--text-secondary);
   }
 
@@ -599,8 +591,17 @@ const bio = data.bio?.length ? data.bio : [data.summary];
       padding-bottom: var(--space-16);
     }
 
-    .bio p {
+    .bio__part {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .bio__part--lead .bio__text {
       font-size: var(--fs-16);
+    }
+
+    .cert-grid {
+      grid-template-columns: minmax(0, 1fr);
+      grid-auto-rows: auto;
     }
 
     /* Role and city on their own lines (no dangling "·" at a line start) */
@@ -610,12 +611,15 @@ const bio = data.bio?.length ? data.bio : [data.summary];
       gap: var(--space-1);
     }
 
-    .about-head__meta > * + *::before {
-      content: none;
+    /* Stacked lines need no separators, so drop the shared row's offset and
+       clip too (otherwise the second line loses its first letters). */
+    .about-head__meta {
+      margin-left: 0;
+      clip-path: none;
     }
 
-    .availability {
-      border-radius: var(--radius-md);
+    .about-head__meta > *::before {
+      content: none;
     }
 
     .about-head__links {

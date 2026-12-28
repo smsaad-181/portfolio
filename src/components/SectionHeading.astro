@@ -1,10 +1,9 @@
 ---
 /**
  * SectionHeading.astro
- * Consistent section heading with a label above and an optional description below.
+ * Consistent section heading with an optional description below.
  */
 export interface Props {
-  label: string;
   title: string;
   description?: string;
   /** Align left (default) or center */
@@ -14,12 +13,11 @@ export interface Props {
   /** id on the heading, for aria-labelledby on the parent section. */
   id?: string;
 }
-const { label, title, description, align = "left", level = 2, id } = Astro.props;
+const { title, description, align = "left", level = 2, id } = Astro.props;
 const Heading = level === 1 ? "h1" : "h2";
 ---
 
 <div class:list={["section-heading", `section-heading--${align}`]}>
-  <p class="section-label">{label}</p>
   <Heading class="section-heading__title" id={id}>{title}</Heading>
   {description && <p class="section-heading__desc">{description}</p>}
 </div>
@@ -39,7 +37,7 @@ const Heading = level === 1 ? "h1" : "h2";
     line-height: var(--lh-heading);
     letter-spacing: var(--tracking-tight);
     text-wrap: balance;
-    margin-top: var(--space-2);
+    margin-top: 0;
     margin-bottom: 0;
   }
 

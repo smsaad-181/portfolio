@@ -1,4 +1,4 @@
-# Design system — "Midnight Lab" (27 Nov 2026)
+# Design system — "Midnight Lab" (27 Nov 2026, refined 28 Dec 2026)
 
 Saad's identity, made premium: same deep violet-black, pink → violet → blue
 gradient, Rubik + JetBrains Mono + Mr Dafoe logo — used with restraint, like
@@ -14,10 +14,14 @@ Josh Comeau, Olivier Larose; research 27 Nov). Every value comes from
    the hero photo ring, the primary button, the active-nav underline and thin
    top rules on feature cards. Never on body text, borders of every card, or
    backgrounds of sections.
-3. **Two type roles.** Rubik for content; JetBrains Mono, uppercase, tracked,
-   12 px, only for metadata (section labels, dates, specs, counts).
+3. **Two type roles.** Rubik for content *and* for labels (dates, specs, counts,
+   table headers: 14 px, sentence case, `--text-muted`). JetBrains Mono only for
+   real technical data (tag chips, part names, file names). **No eyebrow labels**
+   ("// about me") above headings and **no all-caps tracked labels** (Saad,
+   28 Dec 2026, after the frontend-design / frontend-ui-engineering review:
+   both read as template chrome).
 4. **Big jumps, few weights.** 400 body, 500 UI, 600–700 headings. Sizes:
-   hero name 60 px → H1 44 px → H2 32 px → H3 20 px → body 16–18 px → label 12 px.
+   hero name 60 px → H1 44 px → H2 32 px → H3 20 px → body 16–18 px → label 14 px.
 5. **Calm motion.** Motion lives in the hero (line-art drift, photo orbit).
    Elsewhere: reveal on scroll (fade + 12 px), 150–200 ms hover colour/border/
    2 px lift. No 3D tilt. Everything off under `prefers-reduced-motion`.
@@ -34,10 +38,10 @@ Josh Comeau, Olivier Larose; research 27 Nov). Every value comes from
 - Radius: `--radius-sm 6`, `--radius-md 10`, `--radius-lg 16` (cards), pill.
 
 ## 3. Components (global.css unless noted)
-- **Page header** (`.page-head`): `.section-label` + H1 `.page-title`
+- **Page header** (`.page-head`): H1 `.page-title`
   (44 px/700, tight tracking) + lead `.page-lead` (18 px, `--text-secondary`,
   ≤ 38rem). Same top padding on every inner page (64 px).
-- **Section heading** (`SectionHeading.astro`): label + H2 32 px/700 + optional
+- **Section heading** (`SectionHeading.astro`): H2 32 px/700 (no label) + optional
   description 16 px secondary ≤ 38rem; 32 px below.
 - **Card** (`.card`): `--bg-surface`, 1 px `--border`, `--radius-lg`, padding
   24 px; hover (mouse only): border `--accent` at 45 %, translateY(-2px).
@@ -46,9 +50,9 @@ Josh Comeau, Olivier Larose; research 27 Nov). Every value comes from
 - **Buttons**: `.btn--primary` (gradient, the only gradient fill),
   `.btn--secondary` (outline), `.btn--ghost` (text + arrow). 48 px tall.
 - **Text link with arrow** (`.link-arrow`): 14 px/600, `--accent`, arrow moves 3 px on hover.
-- **Metadata row** (`.meta-row`): mono 14 px items separated by `·`, content keeps its own casing (EasyEDA, IoT); a wrapped line never starts with a dot.
-- **Data table** (`.data-table`): hairline rows (`--border-subtle`), mono 12 px
-  header, 16 px cells, row hover `--bg-elevated`.
+- **Metadata row** (`.meta-row`): Rubik 14 px muted items separated by `·`, content keeps its own casing (EasyEDA, IoT); a wrapped line never starts with a dot.
+- **Data table** (`.data-table`): hairline rows (`--border-subtle`), Rubik 14 px
+  sentence-case header, 16 px cells, row hover `--bg-elevated`.
 - **Prose** (project write-ups): 17 px/1.7, ≤ 38rem, H2 = Rubik 24 px/700
   `--text-primary` (no pink mono), H3 18 px/600.
 
@@ -61,8 +65,11 @@ Josh Comeau, Olivier Larose; research 27 Nov). Every value comes from
 - **Project page (case study)**: breadcrumb → H1 + one-line summary +
   meta-row (role · versions · EDA) + tags → hero render/spec card → sections
   with consistent H2s → 3D viewer → dashboards → prev/next.
-- **About**: page header with photo circle (graduation photo) → bio →
-  experience timeline → education / certifications → toolbox link.
+- **About**: page header with photo circle (graduation photo), no availability
+  badge → every section on one grid (heading left, content right): bio as titled
+  rows (`bioTitles`: Background / What I do / What's next, Saad's own wording) →
+  experience timeline → education (one column, school logos) → certifications
+  (even 2 × 2 grid) → skills link card.
 - **Skills / Contact / 404 / Resume frame**: page header pattern + cards.
 
 ## 5. Don'ts

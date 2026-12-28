@@ -54,7 +54,6 @@ const updated = new Date(resumeMeta.updated).toLocaleDateString("en-GB", { day: 
     <div class="container">
       <div class="resume-bar">
         <div>
-          <p class="section-label">// cv</p>
           <h1 class="page-title" id="resume-heading">Resume</h1>
           <p class="resume-bar__updated">Last updated <time datetime={resumeMeta.updated}>{updated}</time></p>
         </div>
@@ -223,10 +222,9 @@ const updated = new Date(resumeMeta.updated).toLocaleDateString("en-GB", { day: 
 
   .resume-bar__updated {
     margin: var(--space-3) 0 0;
-    font-family: var(--font-mono);
-    font-size: var(--fs-12);
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
+    font-family: var(--font-body);
+    font-size: var(--fs-14);
+    letter-spacing: 0;
     color: var(--text-muted);
   }
 

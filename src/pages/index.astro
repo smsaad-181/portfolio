@@ -226,7 +226,7 @@ const areas = [
     <section class="section" aria-labelledby="about-heading">
       <div class="container about">
         <div class="about__intro" data-reveal>
-          <SectionHeading label="// about me" title="Hardware, end to end" id="about-heading" />
+          <SectionHeading title="Hardware, end to end" id="about-heading" />
           <p class="about__text">{profile.data.bio?.[0] ?? profile.data.summary}</p>
           <a href={pageUrl("/about/")} class="link-arrow">
             More about me <span class="link-arrow__icon" aria-hidden="true"><Icon name="arrow" size={16} /></span>
@@ -249,7 +249,7 @@ const areas = [
     <div class="container">
       <div data-reveal>
         <SectionHeading
-          label="// what I do"
+         
           title="From schematic to working product"
           id="do-heading"
           description="Three areas I work across and the tools I use for each."
@@ -278,7 +278,7 @@ const areas = [
       <div class="container">
         <div class="work-head" data-reveal>
           <SectionHeading
-            label="// selected work"
+           
             title="Projects"
             id="featured-heading"
             description="Boards I designed in EasyEDA. Every project has an interactive 3D board where you can identify each placed part; stacked cards hold several board versions."
@@ -307,7 +307,7 @@ const areas = [
   <section class="section" aria-labelledby="journey-heading">
     <div class="container">
       <div data-reveal>
-        <SectionHeading label="// journey" title="Experience & education" id="journey-heading" />
+        <SectionHeading title="Experience & education" id="journey-heading" />
       </div>
       <ol class="timeline" role="list" data-draw data-reveal-stagger>
         {currentJob && (
@@ -360,7 +360,6 @@ const areas = [
     <div class="container">
       <div class="card card--feature cta" data-reveal>
         <div class="cta__text">
-          <p class="section-label">// work with me</p>
           <h2 class="cta__title" id="cta-heading">Looking to collaborate or hire?</h2>
           <p class="cta__body">
             I’m open to embedded and hardware engineering roles and IoT product development projects.
@@ -641,10 +640,9 @@ const areas = [
   }
 
   .hero__stat dt {
-    font-family: var(--font-mono);
-    font-size: var(--fs-12);
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
+    font-family: var(--font-body);
+    font-size: var(--fs-14);
+    letter-spacing: 0;
     color: var(--text-muted);
     overflow-wrap: anywhere; /* long labels never spill out of their column at 320 px */
   }
@@ -858,11 +856,10 @@ const areas = [
 
   .about__fact dt {
     margin-bottom: var(--space-2);
-    font-family: var(--font-mono);
-    font-size: var(--fs-12);
+    font-family: var(--font-body);
+    font-size: var(--fs-14);
     font-weight: 500;
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--text-muted);
   }
 
@@ -995,11 +992,10 @@ const areas = [
     grid-area: when;
     margin: 0;
     padding-top: 11px; /* centred on the 40 px dot */
-    font-family: var(--font-mono);
-    font-size: var(--fs-12);
+    font-family: var(--font-body);
+    font-size: var(--fs-14);
     font-weight: 500;
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--text-muted);
   }
 

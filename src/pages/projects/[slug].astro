@@ -7,7 +7,7 @@
  * (Overview → Features; at ≥ 1024 px with a sticky "On this page" aside) →
  * interactive 3D board(s) → board renders (3D renders only) → Outcome
  * (dashboard screenshots, only when the project has one) → previous/next.
- * Section headings use SectionHeading (mono label + H2). No status text.
+ * Section headings use SectionHeading (H2 + optional description). No status text.
  * Drafts never get a page.
  */
 import BaseLayout from "@layouts/BaseLayout.astro";
@@ -174,7 +174,7 @@ const jsonLd = {
     {versions.length > 1 && (
       <section class="container project-section" aria-labelledby="versions-heading">
         <SectionHeading
-          label="// versions"
+         
           title="Versions"
           id="versions-heading"
           description={`This project has ${versions.length} board versions. Each card shows what is different; open one in the 3D viewer below.`}
@@ -241,7 +241,7 @@ const jsonLd = {
     <!-- Board renders: the 3D renders exported from EasyEDA -->
     {renders.length > 0 && (
       <section class="container project-section" aria-labelledby="renders-heading">
-        <SectionHeading label="// renders" title="Board renders" id="renders-heading" />
+        <SectionHeading title="Board renders" id="renders-heading" />
         <div class:list={["gallery", { "gallery--single": renders.length === 1 }]}>
           {renders.map((img) => (
             <figure class="gallery__item">
@@ -258,7 +258,7 @@ const jsonLd = {
     <!-- Outcome: dashboard screenshots, only when the project has one -->
     {dashboards.length > 0 && (
       <section class="container project-section" aria-labelledby="outcome-heading">
-        <SectionHeading label="// outcome" title="Outcome" id="outcome-heading" description="How the project's dashboard looks." />
+        <SectionHeading title="Outcome" id="outcome-heading" description="How the project's dashboard looks." />
         <div class:list={["dashboards", { "dashboards--phone": dashboards.every((d) => d.height > d.width * 1.6) }]}>
           {dashboards.map((img) => (
             <figure class="dashboard">
@@ -276,7 +276,7 @@ const jsonLd = {
     <div class="container">
     <nav class="project-nav" aria-label="More projects">
       <div class="project-nav__head">
-        <p class="section-label project-nav__label">// more projects</p>
+        <p class="section-label project-nav__label">More projects</p>
         <a href={pageUrl("/projects/")} class="link-arrow">All projects <span class="link-arrow__icon" aria-hidden="true">→</span></a>
       </div>
       <div class="project-nav__cards">
@@ -311,11 +311,10 @@ const jsonLd = {
     margin: 0;
     list-style: none;
     padding: 0;
-    font-family: var(--font-mono);
-    font-size: var(--fs-12);
+    font-family: var(--font-body);
+    font-size: var(--fs-14);
     line-height: 1.25rem;
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--text-muted);
   }
 
@@ -447,10 +446,9 @@ const jsonLd = {
   }
 
   .spec-card__row dt {
-    font-family: var(--font-mono);
-    font-size: var(--fs-12);
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
+    font-family: var(--font-body);
+    font-size: var(--fs-14);
+    letter-spacing: 0;
     color: var(--text-muted);
   }
 
@@ -498,11 +496,10 @@ const jsonLd = {
 
   .project-aside__label {
     margin: 0 0 var(--space-3);
-    font-family: var(--font-mono);
-    font-size: var(--fs-12);
+    font-family: var(--font-body);
+    font-size: var(--fs-14);
     font-weight: 500;
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--text-muted);
   }
 
@@ -593,10 +590,9 @@ const jsonLd = {
 
   .version__num {
     margin: 0;
-    font-family: var(--font-mono);
-    font-size: var(--fs-12);
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
+    font-family: var(--font-body);
+    font-size: var(--fs-14);
+    letter-spacing: 0;
     color: var(--accent);
   }
 
@@ -775,10 +771,9 @@ const jsonLd = {
   }
 
   .project-nav__dir {
-    font-family: var(--font-mono);
-    font-size: var(--fs-12);
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
+    font-family: var(--font-body);
+    font-size: var(--fs-14);
+    letter-spacing: 0;
     color: var(--text-muted);
   }
 

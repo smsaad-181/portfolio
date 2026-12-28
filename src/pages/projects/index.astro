@@ -25,7 +25,7 @@ const statusLabel = { completed: "Completed", "in-progress": "In progress", prot
   <section class="page-header">
     <div class="container">
       <SectionHeading
-        label="// portfolio"
+       
         title="Projects"
         level={1}
         description="PCB design, embedded firmware, and IoT builds. Each project is a real engineering problem solved end-to-end. Cards drawn as a stack have several board versions inside."
@@ -210,11 +210,10 @@ const statusLabel = { completed: "Completed", "in-progress": "In progress", prot
   }
 
   .filters__label {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-family: var(--font-body);
+    font-size: var(--fs-12);
     font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--text-muted);
     min-width: 44px;
     flex-shrink: 0;

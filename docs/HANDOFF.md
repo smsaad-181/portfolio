@@ -35,6 +35,7 @@ every finished task. Public repo: no secrets, private emails or private links.
 6. OK that the "Current role" box was removed from Home's About section?
 7. A second (workbench/professional) photo for one of Home/About?
 8. Previous version of the project detail pages too?
+9. (28 Dec) Who issued EOSH, Fire Safety Training and IPS Training? Needed before adding their logos (check each issuer's logo policy; IOSH forbids individual use).
 
 **Waiting on Saad (manual):** purge old commits (he deletes the repo, says "deleted" → recreate, push, make public, `gh api -X POST repos/smsaad-181/portfolio/pages -f build_type=workflow`) · Web3Forms key → secret `WEB3FORMS_KEY` · publish/review 3 blog drafts · `docs/FACT-CHECK.md` answers · LinkedIn preview check.
 
@@ -53,6 +54,7 @@ every finished task. Public repo: no secrets, private emails or private links.
 
 ## 5. Log (newest first)
 
+- **2026-12-28** — UI polish with the `frontend-design` + `frontend-ui-engineering` skills (local-only in `.claude/skills/`, git-excluded): removed every "// label" eyebrow and all-caps mono labels site-wide (Rubik sentence case; mono only for tags), neutral version chips. About: no availability badge, bio as titled rows (`bioTitles` in `saad.json`; Saad rejected a facts/icons version), one aligned grid, SSC school logo (from bpghs.edu.bd), even certification grid, phone location-line clip fixed. See `docs/DESIGN-SYSTEM.md` rule 3. Certification logos: IOSH policy forbids individuals using its logo; issuers of EOSH, Fire Safety and IPS unknown — ask Saad.
 - **2026-12-28** — Home hero: removed the "Open to hardware / embedded roles · Dhaka or remote" card under the photo (Saad, `6a197d7`), briefly removed from About and Contact too (`cbe3d59`), then restored there at Saad's request. Project folder is now `D:\Portfolio\portfolio` (was `D:\Portfolio\portfolio-kiro-scaffold\portfolio`). Drive D (Toshiba HDD, disk 1) logged disk errors (Event 51) and failed reads until a restart — keep work pushed.
 - **2026-12-28** — Removed the old Kiro folder `.kiro/` (its rules were already in `CLAUDE.md`, `.claude/` and `docs/spec/`); references updated. Restore with `git checkout 8a6d2ba -- .kiro`.
 - **2026-12-18** — Acqua Node: added V1.3 (ESP32-C3, 2 relays, JSN-SR04T) as a second version beside V1.2, like Home Automation (versions, gallery, 3D model `models/acqua-node/v1-3.glb`). Facts from the V1.3 README. Relays shown as SRD-05VDC-SL-C (schematic); the V1.3 BOM export still says 24 V. The V1.3 repo is private, so the site has no link to it.

@@ -328,11 +328,10 @@ ul, ol {
 /* ─── Section headings ─────────────────────────────────────────────────────── */
 
 .section-label {
-  font-family: var(--font-mono);
-  font-size: var(--fs-12);
+  font-family: var(--font-body);
+  font-size: var(--fs-14);
   font-weight: 500;
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--accent);
   margin-bottom: var(--space-3);
 }
@@ -464,7 +463,7 @@ ul, ol {
   padding: 0;
   list-style: none;
   clip-path: inset(-8px -8px -8px var(--meta-sep));
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: var(--fs-14);
   letter-spacing: 0;
   color: var(--text-muted);
@@ -489,11 +488,10 @@ ul, ol {
 .data-table th {
   padding: var(--space-3) var(--space-4);
   text-align: left;
-  font-family: var(--font-mono);
-  font-size: var(--fs-12);
+  font-family: var(--font-body);
+  font-size: var(--fs-14);
   font-weight: 500;
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--text-muted);
   border-bottom: 1px solid var(--border);
 }

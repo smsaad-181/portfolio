@@ -37,5 +37,10 @@
     "I take products from schematic to working firmware: 2-layer PCB design in EasyEDA and KiCad, embedded C/C++ with FreeRTOS on ESP32, Arduino and Raspberry Pi, and sensor integration over I²C, SPI and UART. My systems connect hardware to the cloud over LoRaWAN, MQTT, Wi-Fi and RS485/Modbus, for industrial uses such as real-time energy monitoring and production tracking, with Node-RED dashboards for monitoring and control.",
     "I'm open to embedded and hardware engineering roles in Dhaka or remote, and to collaborating on open-source hardware, PCB design and robotics projects. I'm currently deepening my knowledge of embedded systems, ROS and IoT protocols."
   ],
-  "availability": "Open to hardware / embedded roles · Dhaka or remote"
+  "availability": "Open to hardware / embedded roles · Dhaka or remote",
+  "bioTitles": [
+    "Background",
+    "What I do",
+    "What's next"
+  ]
 }
